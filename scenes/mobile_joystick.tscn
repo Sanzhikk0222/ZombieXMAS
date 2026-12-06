@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/mobile_joystick.gd" id="1"]
+
+[node name="MobileJoystick" type="Control"]
+offset_left = 26.0
+offset_top = 474.0
+offset_right = 206.0
+offset_bottom = 654.0
+mouse_filter = 1
+script = ExtResource("1")

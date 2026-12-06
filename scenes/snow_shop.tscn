@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/snow-vending.png" id="Cabinet"]
+
+[sub_resource type="RectangleShape2D" id="Base"]
+size = Vector2(57, 24)
+
+[node name="SnowShop" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Machine" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Footprint" type="CollisionShape2D" parent="Machine"]
+position = Vector2(0, -10)
+shape = SubResource("Base")
+
+[node name="Artwork" type="Sprite2D" parent="Machine"]
+position = Vector2(0, -1)
+scale = Vector2(0.68, 0.68)
+texture_filter = 1
+texture = ExtResource("Cabinet")
+centered = false
+offset = Vector2(-54, -169)
+
+[node name="Counter" type="Marker2D" parent="."]
+
+[node name="Snow" type="Polygon2D" parent="."]
+z_index = -1
+polygon = PackedVector2Array(-42, -1, -28, -10, 21, -10, 41, -1, 33, 7, -31, 8)
+color = Color(0.66, 0.80, 0.90, 0.38)

@@ -1,0 +1,1168 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/snow_footprints.gd" id="Footprints"]
+
+[ext_resource type="PackedScene" path="res://scenes/snow_shop.tscn" id="Shop"]
+
+[ext_resource type="Texture2D" path="res://art/compact-snowfield.png" id="Snow"]
+[ext_resource type="PackedScene" path="res://scenes/outer_districts.tscn" id="OuterDistricts"]
+[ext_resource type="Texture2D" path="res://art/tree.png" id="Tree"]
+[ext_resource type="Texture2D" path="res://art/cabin.png" id="Cabin"]
+[ext_resource type="Texture2D" path="res://art/house.png" id="House"]
+[ext_resource type="Texture2D" path="res://art/lantern.png" id="Lamp"]
+[ext_resource type="Texture2D" path="res://art/fence.png" id="Fence"]
+[ext_resource type="Texture2D" path="res://art/ice.png" id="Ice"]
+[ext_resource type="Texture2D" path="res://art/snowbank.png" id="Bank"]
+[ext_resource type="Texture2D" path="res://art/easter_eggs/kazakhstan_rooftop_flag.svg" id="KzFlag"]
+[ext_resource type="Script" path="res://scripts/actor_view.gd" id="ActorView"]
+[ext_resource type="PackedScene" path="res://scenes/barricade.tscn" id="Barricade"]
+
+[sub_resource type="RectangleShape2D" id="BoundaryX"]
+size = Vector2(36, 1240)
+
+[sub_resource type="RectangleShape2D" id="BoundaryY"]
+size = Vector2(1960, 36)
+
+[sub_resource type="CircleShape2D" id="HeroFeet"]
+radius = 13.0
+
+[sub_resource type="CircleShape2D" id="Post"]
+radius = 15.0
+
+[sub_resource type="RectangleShape2D" id="TreeBase"]
+size = Vector2(136, 56)
+
+[node name="Level" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+
+[node name="Snowfield" type="Sprite2D" parent="."]
+z_index = -6
+position = Vector2(-300, -225)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("Snow")
+texture_filter = 1
+
+[node name="Boundary" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="West" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(-263, 378)
+shape = SubResource("BoundaryX")
+
+[node name="East" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(1593, 378)
+shape = SubResource("BoundaryX")
+
+[node name="North" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(665, -188)
+shape = SubResource("BoundaryY")
+
+[node name="South" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(665, 944)
+shape = SubResource("BoundaryY")
+
+[node name="Hero" type="CharacterBody2D" parent="."]
+position = Vector2(649, 499)
+collision_layer = 2
+collision_mask = 9
+motion_mode = 1
+
+[node name="Feet" type="CollisionShape2D" parent="Hero"]
+shape = SubResource("HeroFeet")
+
+[node name="Camera" type="Camera2D" parent="Hero"]
+position = Vector2(0, -42)
+limit_left = -300
+limit_top = -225
+limit_right = 1630
+limit_bottom = 981
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 3.30
+process_callback = 0
+
+[node name="View" type="Node2D" parent="Hero"]
+script = ExtResource("ActorView")
+
+[node name="ChristmasTree" type="StaticBody2D" parent="."]
+position = Vector2(642, 445)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="ChristmasTree"]
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("Tree")
+centered = false
+offset = Vector2(-148, -428)
+
+[node name="Footprint" type="CollisionShape2D" parent="ChristmasTree"]
+position = Vector2(0, -22)
+shape = SubResource("TreeBase")
+
+[node name="NorthWestHouse" type="StaticBody2D" parent="."]
+position = Vector2(206, 217)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthWestHouse"]
+position = Vector2(0, -34.41)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("House")
+centered = false
+offset = Vector2(-192, -234)
+modulate = Color(0.65, 0.75, 0.84, 1)
+
+[node name="KazakhstanFlag" type="Sprite2D" parent="NorthWestHouse"]
+position = Vector2(-103, -236)
+z_index = 4
+texture = ExtResource("KzFlag")
+texture_filter = 1
+scale = Vector2(0.50, 0.50)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthWestHouse"]
+polygon = PackedVector2Array(-162.75, -97.65, -22.32, -139.5, 159.03, -96.72, 170.19, -66.03, 166.47, -38.13, 66.03, 11.16, -36.27, 5.58, -161.82, -45.57)
+
+[node name="SouthWestCabin" type="StaticBody2D" parent="."]
+position = Vector2(1, 692)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthWestCabin"]
+position = Vector2(0, -28.49)
+scale = Vector2(-0.77, 0.77)
+texture = ExtResource("Cabin")
+centered = false
+offset = Vector2(-176, -247)
+modulate = Color(0.56, 0.66, 0.75, 1)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthWestCabin"]
+polygon = PackedVector2Array(130.13, -85.47, 11.55, -115.5, -123.2, -83.16, -129.36, -60.83, -129.36, -26.18, -13.09, 8.47, 38.5, 1.54, 129.36, -33.88)
+
+[node name="SouthLodge" type="StaticBody2D" parent="."]
+position = Vector2(447, 808)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthLodge"]
+position = Vector2(0, -33.3)
+scale = Vector2(-0.9, 0.9)
+texture = ExtResource("House")
+centered = false
+offset = Vector2(-192, -234)
+modulate = Color(0.35, 0.48, 0.62, 1)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthLodge"]
+polygon = PackedVector2Array(157.5, -94.5, 21.6, -135, -153.9, -93.6, -164.7, -63.9, -161.1, -36.9, -63.9, 10.8, 35.1, 5.4, 156.6, -44.1)
+
+[node name="EastCabin" type="StaticBody2D" parent="."]
+position = Vector2(1284, 613)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastCabin"]
+position = Vector2(0, -25.9)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("Cabin")
+centered = false
+offset = Vector2(-176, -247)
+modulate = Color(0.51, 0.62, 0.72, 1)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastCabin"]
+polygon = PackedVector2Array(-118.3, -77.7, -10.5, -105, 112, -75.6, 117.6, -55.3, 117.6, -23.8, 11.9, 7.7, -35, 1.4, -117.6, -30.8)
+
+[node name="NorthLookout" type="StaticBody2D" parent="."]
+position = Vector2(1094, 49)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthLookout"]
+position = Vector2(0, -22.2)
+scale = Vector2(-0.6, 0.6)
+texture = ExtResource("Cabin")
+centered = false
+offset = Vector2(-176, -247)
+modulate = Color(0.46, 0.60, 0.76, 1)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthLookout"]
+polygon = PackedVector2Array(101.4, -66.6, 9, -90, -96, -64.8, -100.8, -47.4, -100.8, -20.4, -10.2, 6.6, 30, 1.2, 100.8, -26.4)
+
+[node name="QuietCabin" type="StaticBody2D" parent="."]
+position = Vector2(127, 816)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="QuietCabin"]
+position = Vector2(0, -18.87)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("House")
+centered = false
+offset = Vector2(-192, -234)
+modulate = Color(0.47, 0.63, 0.78, 1)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="QuietCabin"]
+polygon = PackedVector2Array(-89.25, -53.55, -12.24, -76.5, 87.21, -53.04, 93.33, -36.21, 91.29, -20.91, 36.21, 6.12, -19.89, 3.06, -88.74, -24.99)
+
+[node name="Lantern1" type="StaticBody2D" parent="."]
+position = Vector2(163, 402)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern1"]
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern1"]
+shape = SubResource("Post")
+
+[node name="Lantern2" type="StaticBody2D" parent="."]
+position = Vector2(230, 573)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern2"]
+scale = Vector2(-0.73, 0.73)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern2"]
+shape = SubResource("Post")
+
+[node name="Lantern3" type="StaticBody2D" parent="."]
+position = Vector2(659, 181)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern3"]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern3"]
+shape = SubResource("Post")
+
+[node name="Lantern4" type="StaticBody2D" parent="."]
+position = Vector2(1166, 438)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern4"]
+scale = Vector2(-0.75, 0.75)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern4"]
+shape = SubResource("Post")
+
+[node name="Lantern5" type="StaticBody2D" parent="."]
+position = Vector2(1125, 578)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern5"]
+scale = Vector2(-0.76, 0.76)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern5"]
+shape = SubResource("Post")
+
+[node name="Lantern6" type="StaticBody2D" parent="."]
+position = Vector2(684, 729)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern6"]
+scale = Vector2(-0.8, 0.8)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern6"]
+shape = SubResource("Post")
+
+[node name="Lantern7" type="StaticBody2D" parent="."]
+position = Vector2(1317, 733)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern7"]
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern7"]
+shape = SubResource("Post")
+
+[node name="Lantern8" type="StaticBody2D" parent="."]
+position = Vector2(-37, 638)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern8"]
+scale = Vector2(-0.65, 0.65)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern8"]
+shape = SubResource("Post")
+
+[node name="Lantern9" type="StaticBody2D" parent="."]
+position = Vector2(518, 814)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern9"]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern9"]
+shape = SubResource("Post")
+
+[node name="Lantern10" type="StaticBody2D" parent="."]
+position = Vector2(939, 57)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Lantern10"]
+scale = Vector2(-0.62, 0.62)
+texture = ExtResource("Lamp")
+centered = false
+offset = Vector2(-83, -207)
+
+[node name="Footprint" type="CollisionShape2D" parent="Lantern10"]
+shape = SubResource("Post")
+
+[node name="Snowbank1" type="StaticBody2D" parent="."]
+position = Vector2(341, 421)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank1"]
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank1"]
+polygon = PackedVector2Array(-44.8, -20.48, -24.32, -28.8, 24.32, -28.8, 47.36, -17.92, 48.64, -3.84, 26.88, 5.76, -32, 5.12)
+
+[node name="Snowbank2" type="StaticBody2D" parent="."]
+position = Vector2(975, 439)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank2"]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank2"]
+polygon = PackedVector2Array(-43.4, -19.84, -23.56, -27.9, 23.56, -27.9, 45.88, -17.36, 47.12, -3.72, 26.04, 5.58, -31, 4.96)
+
+[node name="Snowbank3" type="StaticBody2D" parent="."]
+position = Vector2(611, 649)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank3"]
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank3"]
+polygon = PackedVector2Array(-44.8, -20.48, -24.32, -28.8, 24.32, -28.8, 47.36, -17.92, 48.64, -3.84, 26.88, 5.76, -32, 5.12)
+
+[node name="Snowbank4" type="StaticBody2D" parent="."]
+position = Vector2(716, 646)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank4"]
+scale = Vector2(-0.46, 0.46)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank4"]
+polygon = PackedVector2Array(32.2, -14.72, 17.48, -20.7, -17.48, -20.7, -34.04, -12.88, -34.96, -2.76, -19.32, 4.14, 23, 3.68)
+
+[node name="Snowbank5" type="StaticBody2D" parent="."]
+position = Vector2(1208, 227)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank5"]
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank5"]
+polygon = PackedVector2Array(-18.9, -8.64, -10.26, -12.15, 10.26, -12.15, 19.98, -7.56, 20.52, -1.62, 11.34, 2.43, -13.5, 2.16)
+
+[node name="Snowbank6" type="StaticBody2D" parent="."]
+position = Vector2(136, 270)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank6"]
+scale = Vector2(-0.29, 0.29)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank6"]
+polygon = PackedVector2Array(20.3, -9.28, 11.02, -13.05, -11.02, -13.05, -21.46, -8.12, -22.04, -1.74, -12.18, 2.61, 14.5, 2.32)
+
+[node name="Snowbank7" type="StaticBody2D" parent="."]
+position = Vector2(421, 117)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank7"]
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank7"]
+polygon = PackedVector2Array(-20.3, -9.28, -11.02, -13.05, 11.02, -13.05, 21.46, -8.12, 22.04, -1.74, 12.18, 2.61, -14.5, 2.32)
+
+[node name="Snowbank8" type="StaticBody2D" parent="."]
+position = Vector2(1308, 321)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank8"]
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank8"]
+polygon = PackedVector2Array(-42.7, -19.52, -23.18, -27.45, 23.18, -27.45, 45.14, -17.08, 46.36, -3.66, 25.62, 5.49, -30.5, 4.88)
+
+[node name="Snowbank9" type="StaticBody2D" parent="."]
+position = Vector2(-50, 500)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank9"]
+scale = Vector2(-0.57, 0.57)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank9"]
+polygon = PackedVector2Array(39.9, -18.24, 21.66, -25.65, -21.66, -25.65, -42.18, -15.96, -43.32, -3.42, -23.94, 5.13, 28.5, 4.56)
+
+[node name="Snowbank10" type="StaticBody2D" parent="."]
+position = Vector2(348, 719)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank10"]
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank10"]
+polygon = PackedVector2Array(-41.3, -18.88, -22.42, -26.55, 22.42, -26.55, 43.66, -16.52, 44.84, -3.54, 24.78, 5.31, -29.5, 4.72)
+
+[node name="Snowbank11" type="StaticBody2D" parent="."]
+position = Vector2(857, 767)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank11"]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank11"]
+polygon = PackedVector2Array(-38.5, -17.6, -20.9, -24.75, 20.9, -24.75, 40.7, -15.4, 41.8, -3.3, 23.1, 4.95, -27.5, 4.4)
+
+[node name="Snowbank12" type="StaticBody2D" parent="."]
+position = Vector2(990, 98)
+collision_mask = 0
+
+[node name="Artwork" type="Sprite2D" parent="Snowbank12"]
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("Bank")
+centered = false
+offset = Vector2(-86, -103)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="Snowbank12"]
+polygon = PackedVector2Array(-30.8, -14.08, -16.72, -19.8, 16.72, -19.8, 32.56, -12.32, 33.44, -2.64, 18.48, 3.96, -22, 3.52)
+
+[node name="WestUpperFence1" type="StaticBody2D" parent="."]
+position = Vector2(35, 352)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestUpperFence1"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestUpperFence1"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="WestUpperFence2" type="StaticBody2D" parent="."]
+position = Vector2(100, 316)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestUpperFence2"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestUpperFence2"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="WestUpperFence3" type="StaticBody2D" parent="."]
+position = Vector2(165, 279)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestUpperFence3"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestUpperFence3"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="WestUpperFence4" type="StaticBody2D" parent="."]
+position = Vector2(231, 243)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestUpperFence4"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestUpperFence4"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="NorthWestFence1" type="StaticBody2D" parent="."]
+position = Vector2(411, 154)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthWestFence1"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthWestFence1"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="NorthWestFence2" type="StaticBody2D" parent="."]
+position = Vector2(481, 117)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthWestFence2"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthWestFence2"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="NorthWestFence3" type="StaticBody2D" parent="."]
+position = Vector2(551, 81)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthWestFence3"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthWestFence3"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="NorthWestFence4" type="StaticBody2D" parent="."]
+position = Vector2(585, 44)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthWestFence4"]
+position = Vector2(0, -7.14)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthWestFence4"]
+polygon = PackedVector2Array(-41.82, 0, 40.29, -28.56, 43.86, -15.81, -38.76, 16.32)
+
+[node name="NorthEastFence1" type="StaticBody2D" parent="."]
+position = Vector2(739, 63)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthEastFence1"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthEastFence1"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="NorthEastFence2" type="StaticBody2D" parent="."]
+position = Vector2(782, 90)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthEastFence2"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthEastFence2"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="NorthEastFence3" type="StaticBody2D" parent="."]
+position = Vector2(846, 116)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthEastFence3"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthEastFence3"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="NorthEastFence4" type="StaticBody2D" parent="."]
+position = Vector2(910, 143)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="NorthEastFence4"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="NorthEastFence4"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="EastUpperFence1" type="StaticBody2D" parent="."]
+position = Vector2(1060, 248)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastUpperFence1"]
+position = Vector2(0, -7.98)
+scale = Vector2(-0.57, 0.57)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastUpperFence1"]
+polygon = PackedVector2Array(46.74, 0, -45.03, -31.92, -49.02, -17.67, 43.32, 18.24)
+
+[node name="EastUpperFence2" type="StaticBody2D" parent="."]
+position = Vector2(1138, 283)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastUpperFence2"]
+position = Vector2(0, -7.98)
+scale = Vector2(-0.57, 0.57)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastUpperFence2"]
+polygon = PackedVector2Array(46.74, 0, -45.03, -31.92, -49.02, -17.67, 43.32, 18.24)
+
+[node name="EastUpperFence3" type="StaticBody2D" parent="."]
+position = Vector2(1215, 317)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastUpperFence3"]
+position = Vector2(0, -7.98)
+scale = Vector2(-0.57, 0.57)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastUpperFence3"]
+polygon = PackedVector2Array(46.74, 0, -45.03, -31.92, -49.02, -17.67, 43.32, 18.24)
+
+[node name="EastUpperFence4" type="StaticBody2D" parent="."]
+position = Vector2(1293, 352)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastUpperFence4"]
+position = Vector2(0, -7.98)
+scale = Vector2(-0.57, 0.57)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastUpperFence4"]
+polygon = PackedVector2Array(46.74, 0, -45.03, -31.92, -49.02, -17.67, 43.32, 18.24)
+
+[node name="WestLowerFence1" type="StaticBody2D" parent="."]
+position = Vector2(81, 477)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestLowerFence1"]
+position = Vector2(0, -7.7)
+scale = Vector2(-0.55, 0.55)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestLowerFence1"]
+polygon = PackedVector2Array(45.1, 0, -43.45, -30.8, -47.3, -17.05, 41.8, 17.6)
+
+[node name="WestLowerFence2" type="StaticBody2D" parent="."]
+position = Vector2(150, 514)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestLowerFence2"]
+position = Vector2(0, -7.7)
+scale = Vector2(-0.55, 0.55)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestLowerFence2"]
+polygon = PackedVector2Array(45.1, 0, -43.45, -30.8, -47.3, -17.05, 41.8, 17.6)
+
+[node name="WestLowerFence3" type="StaticBody2D" parent="."]
+position = Vector2(218, 550)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="WestLowerFence3"]
+position = Vector2(0, -7.7)
+scale = Vector2(-0.55, 0.55)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="WestLowerFence3"]
+polygon = PackedVector2Array(45.1, 0, -43.45, -30.8, -47.3, -17.05, 41.8, 17.6)
+
+[node name="EastLowerFence1" type="StaticBody2D" parent="."]
+position = Vector2(1116, 593)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastLowerFence1"]
+position = Vector2(0, -7.28)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastLowerFence1"]
+polygon = PackedVector2Array(-42.64, 0, 41.08, -29.12, 44.72, -16.12, -39.52, 16.64)
+
+[node name="EastLowerFence2" type="StaticBody2D" parent="."]
+position = Vector2(1174, 555)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastLowerFence2"]
+position = Vector2(0, -7.28)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastLowerFence2"]
+polygon = PackedVector2Array(-42.64, 0, 41.08, -29.12, 44.72, -16.12, -39.52, 16.64)
+
+[node name="EastLowerFence3" type="StaticBody2D" parent="."]
+position = Vector2(1232, 517)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="EastLowerFence3"]
+position = Vector2(0, -7.28)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="EastLowerFence3"]
+polygon = PackedVector2Array(-42.64, 0, 41.08, -29.12, 44.72, -16.12, -39.52, 16.64)
+
+[node name="SouthWestFence1" type="StaticBody2D" parent="."]
+position = Vector2(451, 662)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthWestFence1"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthWestFence1"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="SouthWestFence2" type="StaticBody2D" parent="."]
+position = Vector2(517, 692)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthWestFence2"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthWestFence2"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="SouthWestFence3" type="StaticBody2D" parent="."]
+position = Vector2(583, 722)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthWestFence3"]
+position = Vector2(0, -7.14)
+scale = Vector2(-0.51, 0.51)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthWestFence3"]
+polygon = PackedVector2Array(41.82, 0, -40.29, -28.56, -43.86, -15.81, 38.76, 16.32)
+
+[node name="SouthEastFence1" type="StaticBody2D" parent="."]
+position = Vector2(855, 708)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthEastFence1"]
+position = Vector2(0, -6.86)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthEastFence1"]
+polygon = PackedVector2Array(-40.18, 0, 38.71, -27.44, 42.14, -15.19, -37.24, 15.68)
+
+[node name="SouthEastFence2" type="StaticBody2D" parent="."]
+position = Vector2(916, 673)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthEastFence2"]
+position = Vector2(0, -6.86)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthEastFence2"]
+polygon = PackedVector2Array(-40.18, 0, 38.71, -27.44, 42.14, -15.19, -37.24, 15.68)
+
+[node name="SouthEastFence3" type="StaticBody2D" parent="."]
+position = Vector2(978, 637)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="SouthEastFence3"]
+position = Vector2(0, -6.86)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="SouthEastFence3"]
+polygon = PackedVector2Array(-40.18, 0, 38.71, -27.44, 42.14, -15.19, -37.24, 15.68)
+
+[node name="OutpostFence1" type="StaticBody2D" parent="."]
+position = Vector2(1139, 85)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="OutpostFence1"]
+position = Vector2(0, -6.72)
+scale = Vector2(-0.48, 0.48)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="OutpostFence1"]
+polygon = PackedVector2Array(39.36, 0, -37.92, -26.88, -41.28, -14.88, 36.48, 15.36)
+
+[node name="OutpostFence2" type="StaticBody2D" parent="."]
+position = Vector2(1195, 110)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="OutpostFence2"]
+position = Vector2(0, -6.72)
+scale = Vector2(-0.48, 0.48)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="OutpostFence2"]
+polygon = PackedVector2Array(39.36, 0, -37.92, -26.88, -41.28, -14.88, 36.48, 15.36)
+
+[node name="OutpostFence3" type="StaticBody2D" parent="."]
+position = Vector2(1251, 135)
+collision_mask = 0
+y_sort_enabled = true
+
+[node name="Artwork" type="Sprite2D" parent="OutpostFence3"]
+position = Vector2(0, -6.72)
+scale = Vector2(-0.48, 0.48)
+texture = ExtResource("Fence")
+centered = false
+offset = Vector2(-87, -104)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="OutpostFence3"]
+polygon = PackedVector2Array(39.36, 0, -37.92, -26.88, -41.28, -14.88, 36.48, 15.36)
+
+[node name="IcePatches" type="Node2D" parent="."]
+
+[node name="Ice1" type="Sprite2D" parent="IcePatches"]
+position = Vector2(255, 321)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice2" type="Sprite2D" parent="IcePatches"]
+position = Vector2(833, 178)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice3" type="Sprite2D" parent="IcePatches"]
+position = Vector2(452, 215)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice4" type="Sprite2D" parent="IcePatches"]
+position = Vector2(1009, 539)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice5" type="Sprite2D" parent="IcePatches"]
+position = Vector2(-24, 413)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice6" type="Sprite2D" parent="IcePatches"]
+position = Vector2(1246, 755)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice7" type="Sprite2D" parent="IcePatches"]
+position = Vector2(750, 781)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Ice8" type="Sprite2D" parent="IcePatches"]
+position = Vector2(1112, 121)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("Ice")
+centered = false
+offset = Vector2(-105, -46)
+
+[node name="Barricades" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Barricade1" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(423, 326)
+
+[node name="Barricade2" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(518, 275)
+
+[node name="Barricade3" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(794, 274)
+scale = Vector2(-1, 1)
+
+[node name="Barricade4" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(380, 482)
+scale = Vector2(-1, 1)
+
+[node name="Barricade5" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(530, 584)
+scale = Vector2(-1, 1)
+
+[node name="Barricade6" parent="Barricades" instance=ExtResource("Barricade")]
+position = Vector2(811, 565)
+
+[node name="TrainingMarker" type="Marker2D" parent="."]
+position = Vector2(732, 558)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Entrance1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(306, 378)
+
+[node name="Entrance2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1110, 186)
+
+[node name="Entrance3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(974, 202)
+
+[node name="Entrance4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(257, 687)
+
+[node name="Entrance5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1142, 676)
+
+[node name="Entrance6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(154, 614)
+
+[node name="Entrance7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(448, 240)
+
+[node name="Entrance8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(980, 604)
+
+[node name="Entrance9" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1306, 394)
+
+[node name="Entrance10" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-39, 366)
+
+[node name="Entrance11" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(729, 758)
+
+[node name="Entrance12" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(671, -20)
+
+
+
+[node name="FrozenLakeIce" type="Marker2D" parent="IcePatches"]
+position = Vector2(-112, 271)
+metadata/ice_radii = Vector2(98, 92)
+
+[node name="OuterSpawnPoints" type="Node2D" parent="."]
+
+[node name="OuterEntrance1" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(-108, 276)
+
+[node name="OuterEntrance2" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(-156, 417)
+
+[node name="OuterEntrance3" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(-92, 191)
+
+[node name="OuterEntrance4" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(226, 54)
+
+[node name="OuterEntrance5" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(493, -55)
+
+[node name="OuterEntrance6" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(713, -100)
+
+[node name="OuterEntrance7" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(916, 32)
+
+[node name="OuterEntrance8" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1225, 155)
+
+[node name="OuterEntrance9" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1351, 141)
+
+[node name="OuterEntrance10" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1428, 386)
+
+[node name="OuterEntrance11" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1474, 620)
+
+[node name="OuterEntrance12" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1372, 744)
+
+[node name="OuterEntrance13" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(1087, 892)
+
+[node name="OuterEntrance14" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(720, 875)
+
+[node name="OuterEntrance15" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(446, 892)
+
+[node name="OuterEntrance16" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(217, 858)
+
+[node name="OuterEntrance17" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(-58, 772)
+
+[node name="OuterEntrance18" type="Marker2D" parent="OuterSpawnPoints"]
+position = Vector2(-140, 587)
+
+[node name="OuterDistricts" parent="." instance=ExtResource("OuterDistricts")]
+
+[node name="Footprints" type="Node2D" parent="."]
+z_index = -2
+script = ExtResource("Footprints")
+
+[node name="SnowShop" parent="." instance=ExtResource("Shop")]
+position = Vector2(419, 204)
+
+[node name="Supplies" type="Node2D" parent="."]
+
+[node name="Bandages" type="Node2D" parent="Supplies"]
+
+[node name="BandagePlaza" type="Marker2D" parent="Supplies/Bandages"]
+position = Vector2(554, 493)
+
+[node name="BandageDoor" type="Marker2D" parent="Supplies/Bandages"]
+position = Vector2(314, 262)
+

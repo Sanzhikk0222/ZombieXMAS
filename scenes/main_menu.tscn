@@ -1,0 +1,385 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="Script"]
+[ext_resource type="VideoStream" path="res://art/menu-crisp.ogv" id="Video"]
+[ext_resource type="Texture2D" path="res://art/menu-crisp-cover.png" id="Cover"]
+[ext_resource type="Theme" path="res://scenes/interface_theme.tres" id="Theme"]
+
+[ext_resource type="Texture2D" path="res://art/ui/flake.png" id="Token"]
+
+[sub_resource type="StyleBoxFlat" id="WinterButton"]
+bg_color = Color(0.074, 0.16, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.28, 0.48, 0.46, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="WinterHover"]
+bg_color = Color(0.13, 0.27, 0.27, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.58, 0.76, 0.65, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="ExitButton"]
+bg_color = Color(0.05, 0.105, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.36, 0.35, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="MenuFrame"]
+bg_color = Color(0.039, 0.112, 0.124, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.79, 0.59, 0.34, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+shadow_color = Color(0.017, 0.023, 0.043, 0.75)
+shadow_size = 11
+shadow_offset = Vector2(0, 5)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("Theme")
+script = ExtResource("Script")
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("Cover")
+texture_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Video" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 2
+stream = ExtResource("Video")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Actions" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Actions"]
+offset_left = 844.0
+offset_top = 249.0
+offset_right = 1178.0
+offset_bottom = 556.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("MenuFrame")
+
+[node name="GoldLineLeft" type="ColorRect" parent="Actions"]
+offset_left = 870.0
+offset_top = 277.0
+offset_right = 985.0
+offset_bottom = 279.0
+mouse_filter = 2
+color = Color(0.57, 0.44, 0.25, 1)
+
+[node name="GoldLineRight" type="ColorRect" parent="Actions"]
+offset_left = 1035.0
+offset_top = 277.0
+offset_right = 1152.0
+offset_bottom = 279.0
+mouse_filter = 2
+color = Color(0.57, 0.44, 0.25, 1)
+
+[node name="Ornament" type="TextureRect" parent="Actions"]
+offset_left = 996.0
+offset_top = 264.0
+offset_right = 1025.0
+offset_bottom = 293.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("Token")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Start" type="Button" parent="Actions"]
+offset_left = 866.0
+offset_top = 302.0
+offset_right = 1156.0
+offset_bottom = 370.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 27
+text = "Играть"
+
+[node name="Tutorial" type="Button" parent="Actions"]
+offset_left = 866.0
+offset_top = 386.0
+offset_right = 1007.0
+offset_bottom = 430.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("WinterButton")
+theme_override_styles/hover = SubResource("WinterHover")
+theme_override_styles/pressed = SubResource("WinterHover")
+theme_override_font_sizes/font_size = 17
+text = "Обучение"
+
+[node name="Controls" type="Button" parent="Actions"]
+offset_left = 1015.0
+offset_top = 386.0
+offset_right = 1156.0
+offset_bottom = 430.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("WinterButton")
+theme_override_styles/hover = SubResource("WinterHover")
+theme_override_styles/pressed = SubResource("WinterHover")
+theme_override_font_sizes/font_size = 17
+text = "Управление"
+
+[node name="Options" type="Button" parent="Actions"]
+offset_left = 866.0
+offset_top = 438.0
+offset_right = 1007.0
+offset_bottom = 482.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("WinterButton")
+theme_override_styles/hover = SubResource("WinterHover")
+theme_override_styles/pressed = SubResource("WinterHover")
+theme_override_font_sizes/font_size = 17
+text = "Настройки"
+
+[node name="Credits" type="Button" parent="Actions"]
+offset_left = 1015.0
+offset_top = 438.0
+offset_right = 1156.0
+offset_bottom = 482.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("WinterButton")
+theme_override_styles/hover = SubResource("WinterHover")
+theme_override_styles/pressed = SubResource("WinterHover")
+theme_override_font_sizes/font_size = 17
+text = "Об игре"
+
+[node name="Exit" type="Button" parent="Actions"]
+offset_left = 866.0
+offset_top = 497.0
+offset_right = 1156.0
+offset_bottom = 534.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("ExitButton")
+theme_override_styles/hover = SubResource("WinterHover")
+theme_override_styles/pressed = SubResource("WinterHover")
+theme_override_font_sizes/font_size = 17
+text = "Выйти"
+
+[node name="OptionsOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.04, 0.07, 0.67)
+
+[node name="Panel" type="PanelContainer" parent="OptionsOverlay"]
+offset_left = 403.0
+offset_top = 181.0
+offset_right = 877.0
+offset_bottom = 539.0
+theme_type_variation = &"SheetContainer"
+
+[node name="Content" type="VBoxContainer" parent="OptionsOverlay/Panel"]
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="OptionsOverlay/Panel/Content"]
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 40
+text = "Параметры"
+horizontal_alignment = 1
+
+[node name="VolumeText" type="Label" parent="OptionsOverlay/Panel/Content"]
+text = "Громкость"
+
+[node name="Volume" type="HSlider" parent="OptionsOverlay/Panel/Content"]
+custom_minimum_size = Vector2(0, 24)
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Fullscreen" type="CheckButton" parent="OptionsOverlay/Panel/Content"]
+text = "Полноэкранный режим"
+
+[node name="LanguageRow" type="HBoxContainer" parent="OptionsOverlay/Panel/Content"]
+theme_override_constants/separation = 16
+
+[node name="LanguageText" type="Label" parent="OptionsOverlay/Panel/Content/LanguageRow"]
+custom_minimum_size = Vector2(105, 0)
+text = "Язык"
+vertical_alignment = 1
+
+[node name="Language" type="OptionButton" parent="OptionsOverlay/Panel/Content/LanguageRow"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+
+[node name="Back" type="Button" parent="OptionsOverlay/Panel/Content"]
+theme_type_variation = &"PrimaryButton"
+text = "Назад"
+
+[node name="ControlsOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.019, 0.037, 0.062, 0.83)
+
+[node name="Panel" type="PanelContainer" parent="ControlsOverlay"]
+offset_left = 383.0
+offset_top = 150.0
+offset_right = 897.0
+offset_bottom = 568.0
+theme_type_variation = &"SheetContainer"
+
+[node name="Content" type="VBoxContainer" parent="ControlsOverlay/Panel"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 40
+text = "Управление"
+horizontal_alignment = 1
+
+[node name="Move" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "WASD / стрелки   Движение"
+
+[node name="Attack" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "ЛКМ / Пробел   Атака"
+
+[node name="Weapons" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "1–5   Оружие"
+
+[node name="Reload" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "R   Перезарядка"
+
+[node name="Build" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "E   Баррикада"
+
+[node name="Supplies" type="Label" parent="ControlsOverlay/Panel/Content"]
+text = "6 — бинт   ·   7 — морозный заряд   ·   F — автомат в перерыве"
+horizontal_alignment = 1
+
+[node name="Pause" type="Label" parent="ControlsOverlay/Panel/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "Esc   Пауза"
+
+[node name="Back" type="Button" parent="ControlsOverlay/Panel/Content"]
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 24
+text = "Назад"
+
+[node name="CreditsOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.023, 0.055, 0.077, 0.80)
+
+[node name="Panel" type="Panel" parent="CreditsOverlay"]
+offset_left = 363.0
+offset_top = 189.0
+offset_right = 917.0
+offset_bottom = 531.0
+theme_override_styles/panel = SubResource("MenuFrame")
+
+[node name="Title" type="Label" parent="CreditsOverlay/Panel"]
+offset_left = 24.0
+offset_top = 25.0
+offset_right = 530.0
+offset_bottom = 83.0
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 42
+text = "Об игре"
+horizontal_alignment = 1
+
+[node name="Ornament" type="TextureRect" parent="CreditsOverlay/Panel"]
+offset_left = 252.0
+offset_top = 88.0
+offset_right = 302.0
+offset_bottom = 138.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("Token")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Story" type="Label" parent="CreditsOverlay/Panel"]
+offset_left = 54.0
+offset_top = 136.0
+offset_right = 500.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 19
+text = "В рождественскую ночь деревню окружили зомби. Продержись 12 раундов, собирай припасы и улучшай оружие между боями.\n\nМузыка: «Snowy Village» — Louswan (CC BY 3.0)."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="CreditsOverlay/Panel"]
+offset_left = 130.0
+offset_top = 269.0
+offset_right = 424.0
+offset_bottom = 316.0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "Назад"
+
+[connection signal="pressed" from="Actions/Start" to="." method="_on_start"]
+[connection signal="pressed" from="Actions/Options" to="." method="_on_options"]
+[connection signal="pressed" from="Actions/Exit" to="." method="_on_exit"]
+[connection signal="pressed" from="OptionsOverlay/Panel/Content/Back" to="." method="_on_back"]
+[connection signal="value_changed" from="OptionsOverlay/Panel/Content/Volume" to="." method="_on_volume"]
+[connection signal="toggled" from="OptionsOverlay/Panel/Content/Fullscreen" to="." method="_on_fullscreen"]
+[connection signal="pressed" from="Actions/Tutorial" to="." method="_on_tutorial"]
+[connection signal="pressed" from="Actions/Controls" to="." method="_on_controls"]
+[connection signal="pressed" from="Actions/Credits" to="." method="_on_credits"]
+[connection signal="pressed" from="ControlsOverlay/Panel/Content/Back" to="." method="_on_back"]
+[connection signal="pressed" from="CreditsOverlay/Panel/Back" to="." method="_on_back"]

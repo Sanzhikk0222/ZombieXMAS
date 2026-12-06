@@ -1,0 +1,329 @@
+[gd_resource type="Theme" load_steps=18 format=3]
+
+[sub_resource type="SystemFont" id="Display"]
+font_names = PackedStringArray("Georgia", "Liberation Serif", "Times New Roman")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="Pane"]
+bg_color = Color(0.047, 0.083, 0.137, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.235, 0.340, 0.459, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="Sheet"]
+bg_color = Color(0.054, 0.089, 0.141, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.32, 0.43, 0.54, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 11
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+bg_color = Color(0.083, 0.142, 0.218, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.277, 0.382, 0.491, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.14, 0.237, 0.322, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.54, 0.70, 0.78, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Active"]
+bg_color = Color(0.162, 0.223, 0.281, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.927, 0.696, 0.397, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(1, 0.86, 0.43, 0.10)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.79, 0.48, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Start"]
+bg_color = Color(0.23, 0.155, 0.094, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.81, 0.563, 0.296, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StartHover"]
+bg_color = Color(0.34, 0.238, 0.145, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.77, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="CardPower"]
+bg_color = Color(0.124, 0.133, 0.156, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.53, 0.39, 0.26, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 4
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CardPowerHot"]
+bg_color = Color(0.239, 0.194, 0.143, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.98, 0.70, 0.40, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CardAmmo"]
+bg_color = Color(0.080, 0.145, 0.219, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.287, 0.468, 0.643, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 4
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CardAmmoHot"]
+bg_color = Color(0.104, 0.218, 0.31, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.57, 0.83, 0.99, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CardHealth"]
+bg_color = Color(0.18, 0.117, 0.149, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.55, 0.33, 0.38, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 4
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="CardHealthHot"]
+bg_color = Color(0.29, 0.151, 0.188, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.97, 0.54, 0.54, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.008, 0.017, 0.032, 0.64)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.023, 0.048, 0.077, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.255, 0.342, 0.43, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Life"]
+bg_color = Color(0.83, 0.239, 0.264, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.99, 0.46, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[resource]
+default_font_size = 17
+Button/colors/font_color = Color(0.91, 0.94, 0.96, 1)
+Button/colors/font_hover_color = Color(0.98, 0.95, 0.88, 1)
+Button/colors/font_pressed_color = Color(1, 0.91, 0.75, 1)
+Button/styles/normal = SubResource("Button")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Active")
+Button/styles/hover_pressed = SubResource("Active")
+Button/styles/focus = SubResource("Focus")
+Label/colors/font_color = Color(0.92, 0.95, 0.98, 1)
+DisplayLabel/base_type = &"Label"
+DisplayLabel/fonts/font = SubResource("Display")
+DisplayLabel/colors/font_color = Color(0.98, 0.92, 0.81, 1)
+MutedLabel/base_type = &"Label"
+MutedLabel/colors/font_color = Color(0.66, 0.76, 0.83, 1)
+CaptionLabel/base_type = &"Label"
+CaptionLabel/colors/font_color = Color(0.71, 0.82, 0.88, 1)
+CaptionLabel/font_sizes/font_size = 13
+Panel/styles/panel = SubResource("Pane")
+PanelContainer/styles/panel = SubResource("Pane")
+Sheet/base_type = &"Panel"
+Sheet/styles/panel = SubResource("Sheet")
+SheetContainer/base_type = &"PanelContainer"
+SheetContainer/styles/panel = SubResource("Sheet")
+ProgressBar/styles/background = SubResource("Track")
+ProgressBar/styles/fill = SubResource("Life")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/styles/normal = SubResource("Start")
+PrimaryButton/styles/hover = SubResource("StartHover")
+PrimaryButton/styles/pressed = SubResource("StartHover")
+PowerCard/base_type = &"Button"
+PowerCard/styles/normal = SubResource("CardPower")
+PowerCard/styles/hover = SubResource("CardPowerHot")
+PowerCard/styles/pressed = SubResource("CardPowerHot")
+AmmoCard/base_type = &"Button"
+AmmoCard/styles/normal = SubResource("CardAmmo")
+AmmoCard/styles/hover = SubResource("CardAmmoHot")
+AmmoCard/styles/pressed = SubResource("CardAmmoHot")
+HealthCard/base_type = &"Button"
+HealthCard/styles/normal = SubResource("CardHealth")
+HealthCard/styles/hover = SubResource("CardHealthHot")
+HealthCard/styles/pressed = SubResource("CardHealthHot")

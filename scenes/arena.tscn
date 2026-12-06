@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="Game"]
+[ext_resource type="PackedScene" path="res://scenes/level.tscn" id="Level"]
+[ext_resource type="PackedScene" path="res://scenes/arena_ui.tscn" id="ArenaUI"]
+
+[ext_resource type="Script" path="res://scripts/winter_secrets.gd" id="Secrets"]
+[ext_resource type="PackedScene" path="res://scenes/mobile_joystick.tscn" id="MobileJoystick"]
+
+[node name="Arena" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("Level")]
+
+[node name="Game" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("Game")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="MobileJoystick" parent="Screen" instance=ExtResource("MobileJoystick")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -222.0
+offset_bottom = -42.0
+
+[node name="ArenaUI" parent="Screen" instance=ExtResource("ArenaUI")]
+
+[node name="WinterSecrets" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("Secrets")
